@@ -1,0 +1,6 @@
+@AiAntiGravityProjectCURD_HostAddress = http://localhost:5258
+
+GET {{AiAntiGravityProjectCURD_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

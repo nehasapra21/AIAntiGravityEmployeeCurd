@@ -1,0 +1,59 @@
+<header class="navbar-wrapper">
+  <div class="container navbar-container">
+    <a routerLink="/employees" class="brand">
+      <div class="brand-icon">
+        <i class="fa-solid fa-users-gear"></i>
+      </div>
+      <span class="brand-title">Emp<span class="gradient-text">Manager</span></span>
+    </a>
+
+    <!-- Navigation links for logged in user -->
+    <nav class="nav-links" *ngIf="authService.currentUser$ | async as user">
+      <a routerLink="/employees" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" class="nav-link">
+        <i class="fa-solid fa-list-check"></i>
+        <span>Employees</span>
+      </a>
+      <a *ngIf="user.role.toLowerCase() === 'admin'" routerLink="/employees/add" routerLinkActive="active" class="nav-link nav-link-admin">
+        <i class="fa-solid fa-user-plus"></i>
+        <span>Add Employee</span>
+      </a>
+    </nav>
+
+    <!-- User Profile / Auth Actions -->
+    <div class="auth-section">
+      <ng-container *ngIf="authService.currentUser$ | async as user; else guestSection">
+        <div class="user-pill">
+          <div class="avatar">
+            <i class="fa-solid fa-user"></i>
+          </div>
+          <div class="user-info">
+            <span class="username">{{ user.username }}</span>
+            <span class="badge" [ngClass]="user.role.toLowerCase() === 'admin' ? 'badge-admin' : 'badge-user'">
+              <i class="fa-solid" [ngClass]="user.role.toLowerCase() === 'admin' ? 'fa-shield-halved' : 'fa-circle-user'"></i>
+              {{ user.role }}
+            </span>
+          </div>
+        </div>
+
+        <button (click)="onLogout()" [disabled]="isLoggingOut" class="btn btn-secondary btn-sm logout-btn" title="Sign out of account">
+          <span class="spinner" *ngIf="isLoggingOut"></span>
+          <i class="fa-solid fa-arrow-right-from-bracket" *ngIf="!isLoggingOut"></i>
+          <span>Logout</span>
+        </button>
+      </ng-container>
+
+      <ng-template #guestSection>
+        <div class="guest-actions">
+          <a routerLink="/login" routerLinkActive="active-btn" class="btn btn-secondary btn-sm">
+            <i class="fa-solid fa-right-to-bracket"></i>
+            <span>Login</span>
+          </a>
+          <a routerLink="/register" routerLinkActive="active-btn" class="btn btn-primary btn-sm">
+            <i class="fa-solid fa-user-plus"></i>
+            <span>Register</span>
+          </a>
+        </div>
+      </ng-template>
+    </div>
+  </div>
+</header>

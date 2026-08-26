@@ -1,0 +1,10 @@
+{
+  "buildCommand": "cd employee-management-ui && npm install && npm run build",
+  "outputDirectory": "employee-management-ui/dist/employee-management-ui/browser",
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}

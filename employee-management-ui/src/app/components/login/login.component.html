@@ -1,0 +1,83 @@
+<div class="auth-page">
+  <div class="auth-card card">
+    <div class="auth-header text-center">
+      <div class="auth-icon-wrapper">
+        <i class="fa-solid fa-lock"></i>
+      </div>
+      <h2>Welcome Back</h2>
+      <p class="text-muted">Sign in to your account to manage employees</p>
+    </div>
+
+    <!-- Error Alert -->
+    <div *ngIf="errorMessage" class="alert alert-danger">
+      <i class="fa-solid fa-circle-exclamation"></i>
+      <span>{{ errorMessage }}</span>
+    </div>
+
+    <!-- Quick Admin Demo Badge -->
+    <div class="admin-demo-box">
+      <div class="demo-info">
+        <span class="demo-badge"><i class="fa-solid fa-bolt"></i> Quick Demo</span>
+        <span class="demo-text">Default Admin: <strong>admin</strong> / <strong>Admin&#64;123</strong></span>
+      </div>
+      <button type="button" (click)="fillAdminCredentials()" class="btn btn-outline-primary btn-sm">
+        Auto Fill
+      </button>
+    </div>
+
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" novalidate>
+      <div class="form-group">
+        <label class="form-label" for="usernameOrEmail">Username or Email</label>
+        <div class="input-with-icon">
+          <i class="fa-solid fa-user input-icon"></i>
+          <input
+            id="usernameOrEmail"
+            type="text"
+            formControlName="usernameOrEmail"
+            class="form-control"
+            [ngClass]="{ 'is-invalid': f['usernameOrEmail'].touched && f['usernameOrEmail'].errors }"
+            placeholder="Enter your username or email"
+            autocomplete="username"
+          />
+        </div>
+        <div *ngIf="f['usernameOrEmail'].touched && f['usernameOrEmail'].errors" class="invalid-feedback">
+          <i class="fa-solid fa-triangle-exclamation"></i>
+          <span *ngIf="f['usernameOrEmail'].errors['required']">Username or Email is required</span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="password">Password</label>
+        <div class="input-with-icon">
+          <i class="fa-solid fa-key input-icon"></i>
+          <input
+            id="password"
+            type="password"
+            formControlName="password"
+            class="form-control"
+            [ngClass]="{ 'is-invalid': f['password'].touched && f['password'].errors }"
+            placeholder="Enter your password"
+            autocomplete="current-password"
+          />
+        </div>
+        <div *ngIf="f['password'].touched && f['password'].errors" class="invalid-feedback">
+          <i class="fa-solid fa-triangle-exclamation"></i>
+          <span *ngIf="f['password'].errors['required']">Password is required</span>
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block submit-btn" [disabled]="isLoading">
+        <span *ngIf="isLoading" class="spinner"></span>
+        <i *ngIf="!isLoading" class="fa-solid fa-right-to-bracket"></i>
+        <span>{{ isLoading ? 'Signing In...' : 'Sign In' }}</span>
+      </button>
+    </form>
+
+    <div class="auth-footer text-center">
+      <p class="text-muted">
+        Don't have an account?
+        <a routerLink="/register" class="auth-link">Create Account</a>
+      </p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: employee-management-api
+    runtime: docker
+    plan: free
+    region: oregon
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    envVars:
+      - key: ASPNETCORE_ENVIRONMENT
+        value: Production
+      - key: ASPNETCORE_URLS
+        value: http://+:8080
+      - key: PORT
+        value: 8080
+      - key: DOTNET_gcServer
+        value: "0"
+      - key: DOTNET_EnableDiagnostics
+        value: "0"
+      - key: DOTNET_SYSTEM_GLOBALIZATION_INVARIANT
+        value: "1"
+      - key: DOTNET_USE_POLLING_FILE_WATCHER
+        value: "1"

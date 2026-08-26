@@ -1,0 +1,158 @@
+<div class="container form-page">
+  <div class="form-container card">
+    <!-- Header -->
+    <div class="form-header">
+      <div class="header-icon">
+        <i class="fa-solid fa-user-pen"></i>
+      </div>
+      <div>
+        <h2>Edit Employee</h2>
+        <p class="text-muted">Update profile information and picture for Employee #{{ employeeId }}</p>
+      </div>
+    </div>
+
+    <!-- Error Alert -->
+    <div *ngIf="errorMessage" class="alert alert-danger">
+      <i class="fa-solid fa-triangle-exclamation"></i>
+      <span>{{ errorMessage }}</span>
+    </div>
+
+    <!-- Loading State -->
+    <div *ngIf="isLoading" class="text-center py-5">
+      <div class="spinner spinner-large"></div>
+      <p class="mt-3 text-muted">Loading employee record...</p>
+    </div>
+
+    <!-- Form -->
+    <form *ngIf="!isLoading" [formGroup]="employeeForm" (ngSubmit)="onSubmit()" novalidate>
+      <!-- Photo Upload Area -->
+      <div class="photo-upload-section">
+        <div class="photo-preview-box">
+          <img *ngIf="photoPreviewUrl" [src]="photoPreviewUrl" alt="Photo Preview" class="preview-img" />
+          <div *ngIf="!photoPreviewUrl" class="placeholder-avatar">
+            <i class="fa-solid fa-camera"></i>
+          </div>
+          <div *ngIf="isUploadingPhoto" class="photo-upload-overlay">
+            <span class="spinner"></span>
+          </div>
+        </div>
+
+        <div class="photo-controls">
+          <label class="form-label mb-1">Profile Photo</label>
+          <p class="text-muted text-xs mb-2">JPG, PNG, or WebP. Max 5MB.</p>
+          <div class="photo-btn-group">
+            <label class="btn btn-secondary btn-sm file-input-label">
+              <i class="fa-solid fa-upload"></i>
+              <span>Change Photo</span>
+              <input type="file" (change)="onFileSelected($event)" accept="image/png, image/jpeg, image/webp" class="hidden-file-input" />
+            </label>
+            <button *ngIf="photoPreviewUrl" type="button" (click)="removePhoto()" class="btn btn-outline-danger btn-sm">
+              <i class="fa-solid fa-xmark"></i>
+              <span>Remove</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <!-- Full Name -->
+        <div class="form-group">
+          <label class="form-label" for="name">Full Name *</label>
+          <div class="input-with-icon">
+            <i class="fa-solid fa-user input-icon"></i>
+            <input
+              id="name"
+              type="text"
+              formControlName="name"
+              class="form-control"
+              [ngClass]="{ 'is-invalid': f['name'].touched && f['name'].errors }"
+              placeholder="e.g. Sarah Connor"
+            />
+          </div>
+          <div *ngIf="f['name'].touched && f['name'].errors" class="invalid-feedback">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+            <span *ngIf="f['name'].errors['required']">Full name is required</span>
+            <span *ngIf="f['name'].errors['minlength']">Name must be at least 2 characters</span>
+          </div>
+        </div>
+
+        <!-- Email Address -->
+        <div class="form-group">
+          <label class="form-label" for="email">Work Email *</label>
+          <div class="input-with-icon">
+            <i class="fa-solid fa-envelope input-icon"></i>
+            <input
+              id="email"
+              type="email"
+              formControlName="email"
+              class="form-control"
+              [ngClass]="{ 'is-invalid': f['email'].touched && f['email'].errors }"
+              placeholder="sarah.connor@example.com"
+            />
+          </div>
+          <div *ngIf="f['email'].touched && f['email'].errors" class="invalid-feedback">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+            <span *ngIf="f['email'].errors['required']">Email is required</span>
+            <span *ngIf="f['email'].errors['email']">Please enter a valid email address</span>
+          </div>
+        </div>
+
+        <!-- Department -->
+        <div class="form-group">
+          <label class="form-label" for="department">Department *</label>
+          <div class="input-with-icon">
+            <i class="fa-solid fa-building-user input-icon"></i>
+            <select
+              id="department"
+              formControlName="department"
+              class="form-control"
+              [ngClass]="{ 'is-invalid': f['department'].touched && f['department'].errors }"
+            >
+              <option value="" disabled>Select Department</option>
+              <option *ngFor="let dept of departments" [value]="dept">{{ dept }}</option>
+            </select>
+          </div>
+          <div *ngIf="f['department'].touched && f['department'].errors" class="invalid-feedback">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+            <span *ngIf="f['department'].errors['required']">Department is required</span>
+          </div>
+        </div>
+
+        <!-- Annual Salary -->
+        <div class="form-group">
+          <label class="form-label" for="salary">Annual Salary (USD) *</label>
+          <div class="input-with-icon">
+            <i class="fa-solid fa-dollar-sign input-icon"></i>
+            <input
+              id="salary"
+              type="number"
+              step="1000"
+              formControlName="salary"
+              class="form-control"
+              [ngClass]="{ 'is-invalid': f['salary'].touched && f['salary'].errors }"
+              placeholder="e.g. 85000"
+            />
+          </div>
+          <div *ngIf="f['salary'].touched && f['salary'].errors" class="invalid-feedback">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+            <span *ngIf="f['salary'].errors['required']">Salary is required</span>
+            <span *ngIf="f['salary'].errors['min']">Salary must be greater than 0</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="form-actions">
+        <a routerLink="/employees" class="btn btn-secondary">
+          <i class="fa-solid fa-arrow-left"></i>
+          <span>Cancel</span>
+        </a>
+        <button type="submit" class="btn btn-primary" [disabled]="isSubmitting || isUploadingPhoto">
+          <span *ngIf="isSubmitting" class="spinner"></span>
+          <i *ngIf="!isSubmitting" class="fa-solid fa-floppy-disk"></i>
+          <span>{{ isSubmitting ? 'Updating Record...' : 'Update Employee' }}</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

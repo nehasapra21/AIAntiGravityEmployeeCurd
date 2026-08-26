@@ -1,0 +1,6 @@
+**/.git
+**/.vs
+**/bin
+**/obj
+**/employee-management-ui
+**/.vscode
